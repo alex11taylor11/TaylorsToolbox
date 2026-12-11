@@ -18,9 +18,9 @@
     margin: 0; background: var(--bg); color: var(--ink);
     font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 32px 64px; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 52px 32px 64px; }
 
-  header.hero { display: flex; align-items: center; gap: 22px; margin-bottom: 40px; }
+  header.hero { display: flex; align-items: center; gap: 22px; margin-bottom: 28px; }
   .logo {
     flex: none; width: 72px; height: 72px; border-radius: 20px;
     display: grid; place-items: center;
@@ -34,13 +34,37 @@
   h1 { margin: 0; font-size: clamp(30px, 4.2vw, 46px); letter-spacing: -0.025em; line-height: 1.05; }
   .tagline { margin: 6px 0 0; color: var(--muted); font-size: 17px; }
 
+  /* filter chips */
+  .filters {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 12px 0; margin-bottom: 18px;
+    background: linear-gradient(var(--bg) 80%, rgba(246, 245, 242, 0));
+  }
+  .filters button {
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink); transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .filters button:hover { border-color: #cfccc4; }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .filters button .n { opacity: 0.55; font-weight: 500; margin-left: 4px; }
+  .count { margin-left: auto; color: var(--muted); font-size: 13.5px; }
+
+  section.group { margin-bottom: 40px; }
+  section.group h2 {
+    display: flex; align-items: baseline; gap: 12px;
+    margin: 0 0 4px; font-size: 22px; letter-spacing: -0.015em;
+  }
+  section.group p.lede { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+
   .grid {
-    display: grid; gap: 24px;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   }
   .card {
     display: flex; flex-direction: column;
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
     overflow: hidden; text-decoration: none; color: inherit;
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s;
   }
@@ -51,41 +75,46 @@
     outline: none;
   }
   .thumb {
-    position: relative; aspect-ratio: 16 / 10; padding: 16px;
+    position: relative; aspect-ratio: 16 / 10;
     background:
       radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent 60%),
       #fbfaf8;
     border-bottom: 1px solid var(--line);
   }
   .thumb img {
-    position: absolute; inset: 18px 18px 14px; width: calc(100% - 36px); height: calc(100% - 32px);
-    object-fit: contain;
-    border-radius: 8px; transition: transform 0.25s ease;
+    position: absolute; inset: 16px 16px 12px; width: calc(100% - 32px); height: calc(100% - 28px);
+    object-fit: contain; border-radius: 6px; transition: transform 0.25s ease;
   }
   .card:hover .thumb img { transform: scale(1.03); }
   .badge {
-    position: absolute; z-index: 1; top: 12px; left: 12px;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 4px 9px; border-radius: 999px; color: #fff; background: var(--c);
+    position: absolute; z-index: 1; top: 10px; left: 10px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; color: #fff; background: var(--c);
   }
-  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .body h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: space-between; }
-  .body h2 .go { color: var(--c); font-size: 20px; transition: transform 0.18s; }
+  .new {
+    position: absolute; z-index: 1; top: 10px; right: 10px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
+    padding: 3px 8px; border-radius: 999px; color: var(--ink); background: #ffe066;
+  }
+  .body { padding: 15px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .body h3 { margin: 0; font-size: 17.5px; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: space-between; }
+  .body h3 .go { color: var(--c); font-size: 19px; transition: transform 0.18s; }
   .card:hover .go { transform: translateX(4px); }
-  .body p { margin: 0; color: var(--muted); font-size: 14px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .body p { margin: 0; color: var(--muted); font-size: 13.8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 6px; }
   .chips span {
-    font-size: 12px; padding: 3px 9px; border-radius: 999px;
+    font-size: 11.5px; padding: 2px 8px; border-radius: 999px;
     background: color-mix(in srgb, var(--c) 10%, #fff); color: color-mix(in srgb, var(--c) 70%, #1d1d1f);
   }
 
-  footer { margin-top: 44px; color: var(--muted); font-size: 13px; text-align: center; }
-  @media (max-width: 520px) {
-    .wrap { padding: 32px 18px 40px; }
+  footer { margin-top: 20px; color: var(--muted); font-size: 13px; text-align: center; }
+  @media (max-width: 560px) {
+    .wrap { padding: 30px 16px 40px; }
     header.hero { gap: 14px; }
     .logo { width: 56px; height: 56px; border-radius: 16px; }
     .logo span { width: 40px; height: 40px; font-size: 22px; border-radius: 11px; }
     .grid { grid-template-columns: 1fr; }
+    .count { display: none; }
   }
 </style>
 </head>
@@ -95,58 +124,88 @@
     <div class="logo" aria-hidden="true"><span>T</span></div>
     <div>
       <h1>Taylor's Toolbox</h1>
-      <p class="tagline">Graph makers for product and project work. Type or paste data on the left, get a chart on the right.</p>
+      <p class="tagline">20 graph makers for product, project and board work. Type or paste data on the left, get a chart on the right.</p>
     </div>
   </header>
 
-  <main class="grid">
-    <a class="card" href="tools/voronoi/" style="--c:#ff595e">
-      <div class="thumb"><span class="badge">Hierarchy</span><img src="assets/thumbs/voronoi.png" alt="Circular Voronoi treegraph preview"></div>
-      <div class="body">
-        <h2>Voronoi Treegraph <span class="go">→</span></h2>
-        <p>Show how a total breaks down across up to three levels, as a circle of organic cells.</p>
-        <div class="chips"><span>Budget breakdown</span><span>Portfolio mix</span><span>Org structure</span></div>
-      </div>
-    </a>
-
-    <a class="card" href="tools/roadmap/" style="--c:#1982c4">
-      <div class="thumb"><span class="badge">Timeline</span><img src="assets/thumbs/roadmap.png" alt="Roadmap timeline preview"></div>
-      <div class="body">
-        <h2>Roadmap Timeline <span class="go">→</span></h2>
-        <p>Workstream swimlanes with progress bars, milestones and a live "today" line.</p>
-        <div class="chips"><span>Project plans</span><span>Release roadmaps</span><span>Status reports</span></div>
-      </div>
-    </a>
-
-    <a class="card" href="tools/sankey/" style="--c:#6a4c93">
-      <div class="thumb"><span class="badge">Flow</span><img src="assets/thumbs/sankey.png" alt="Sankey flow diagram preview"></div>
-      <div class="body">
-        <h2>Flow Diagram <span class="go">→</span></h2>
-        <p>Follow money, effort or people as they split and merge from stage to stage.</p>
-        <div class="chips"><span>Funding to spend</span><span>User journeys</span><span>Resourcing</span></div>
-      </div>
-    </a>
-
-    <a class="card" href="tools/priority/" style="--c:#2a9d8f">
-      <div class="thumb"><span class="badge">Prioritise</span><img src="assets/thumbs/priority.png" alt="Impact versus effort priority matrix preview"></div>
-      <div class="body">
-        <h2>Priority Matrix <span class="go">→</span></h2>
-        <p>Plot initiatives by impact and effort to find quick wins, big bets and time sinks.</p>
-        <div class="chips"><span>Backlog triage</span><span>Roadmap planning</span><span>Workshops</span></div>
-      </div>
-    </a>
-
-    <a class="card" href="tools/radar/" style="--c:#f8961e">
-      <div class="thumb"><span class="badge">Compare</span><img src="assets/thumbs/radar.png" alt="Comparison radar chart preview"></div>
-      <div class="body">
-        <h2>Comparison Radar <span class="go">→</span></h2>
-        <p>Score up to four options across shared criteria and see each one's shape side by side.</p>
-        <div class="chips"><span>Vendor selection</span><span>Option appraisal</span><span>Team health</span></div>
-      </div>
-    </a>
-  </main>
+  <nav class="filters" id="filters" aria-label="Filter tools"></nav>
+  <main id="groups"></main>
 
   <footer>Everything runs in your browser. Your tables are saved on this device only. Each chart downloads as SVG or PNG.</footer>
 </div>
+
+<script>
+  // One entry per tool. To add a tool: add a line here, a folder in tools/, and a thumbnail in assets/thumbs/.
+  const GROUPS = [
+    { id: 'board', name: 'Board pack', lede: 'The questions every board asks: are we on track, where did the money go, and what could hurt us?' },
+    { id: 'deliver', name: 'Plan & deliver', lede: 'Timelines, forecasts and the connections between teams.' },
+    { id: 'decide', name: 'Prioritise & decide', lede: 'Compare options and agree what matters most.' },
+    { id: 'market', name: 'Customers & markets', lede: 'Where customers drop off, who owns which market, and how the mix breaks down.' },
+    { id: 'trends', name: 'Trends over time', lede: 'Movement, momentum and shifting rankings.' },
+    { id: 'structure', name: 'Structure & flow', lede: 'How a whole splits into parts, and how things move between them.' },
+  ];
+  const TOOLS = [
+    ['board', 'scorecard', 'KPI Scorecard', 'Scorecard', '#2a9d8f', 'Tiles with the latest number, trend sparkline and red/amber/green status against target.', ['Board packs', 'Monthly reporting', 'Exec dashboards'], true],
+    ['board', 'waterfall', 'Waterfall Bridge', 'Bridge', '#1982c4', 'Walk from one total to another, step by step, to show exactly why a number changed.', ['Budget variance', 'Benefits bridge', 'Forecast changes'], true],
+    ['board', 'risk', 'Risk Heatmap', 'Risk', '#e63946', 'Likelihood × impact grid with arrows showing which risks got worse or better.', ['Risk committees', 'Programme boards', 'Audit'], true],
+    ['board', 'benefits', 'Benefits Realisation', 'Benefits', '#8ac926', 'Cumulative planned vs actual benefit with forecast to completion and the gap shaded.', ['Business cases', 'Value tracking', 'Investment reviews'], true],
+    ['board', 'okr', 'OKR Progress Rings', 'OKRs', '#f15bb5', 'Concentric progress rings for each objective, with a marker for where you should be.', ['Quarterly OKRs', 'Strategy reviews', 'Team goals'], true],
+    ['deliver', 'roadmap', 'Roadmap Timeline', 'Timeline', '#1982c4', 'Workstream swimlanes with progress bars, milestones and a live "today" line.', ['Project plans', 'Release roadmaps', 'Status reports']],
+    ['deliver', 'forecast', 'Delivery Forecast', 'Forecast', '#ff595e', 'Burn-up chart that projects best, likely and worst finish dates from recent velocity.', ['Sprint reviews', 'Release dates', 'Scope creep'], true],
+    ['deliver', 'dependency', 'Dependency Wheel', 'Network', '#6a4c93', 'A chord diagram of which teams depend on which, sized by how much.', ['Portfolio planning', 'PI planning', 'Platform cases'], true],
+    ['deliver', 'calendar', 'Calendar Heatmap', 'Activity', '#0077b6', 'A square per day coloured by activity, with the busiest day and longest streak.', ['Deployments', 'Incidents', 'Usage patterns'], true],
+    ['decide', 'priority', 'Priority Matrix', 'Prioritise', '#2a9d8f', 'Plot initiatives by impact and effort to find quick wins, big bets and time sinks.', ['Backlog triage', 'Roadmap planning', 'Workshops']],
+    ['decide', 'radar', 'Comparison Radar', 'Compare', '#f8961e', "Score up to four options across shared criteria and see each one's shape side by side.", ['Vendor selection', 'Option appraisal', 'Team health']],
+    ['decide', 'slope', 'Slope Chart', 'Before/after', '#2a9d8f', 'Before and after for each measure, with rises in green and falls in red.', ['Year on year', 'Pre/post change', 'Survey results'], true],
+    ['market', 'funnel', 'Conversion Funnel', 'Funnel', '#ff595e', 'A flowing funnel with conversion between each step and the biggest drop-off called out.', ['Sign-up flows', 'Sales pipeline', 'Onboarding'], true],
+    ['market', 'marimekko', 'Marimekko Chart', 'Market map', '#1982c4', 'Segment size and share in one picture: who leads where, and how big each market is.', ['Market share', 'Portfolio mix', 'Strategy'], true],
+    ['market', 'waffle', 'Waffle Chart', 'Share', '#8ac926', 'Shares as 100 squares, dots or people, so "1 in 4" lands instantly.', ['Survey results', 'NPS', 'Customer mix'], true],
+    ['trends', 'race', 'Bar Chart Race', 'Animated', '#ff924c', 'Animated ranked bars that grow and overtake each other over time. Press play.', ['Adoption', 'Market share', 'Channel shift'], true],
+    ['trends', 'bump', 'Bump Chart', 'Rankings', '#9b5de5', 'How rankings change from period to period, with the biggest climbers called out.', ['League tables', 'Product rankings', 'Regions'], true],
+    ['trends', 'stream', 'Streamgraph', 'Composition', '#00bbf9', 'Flowing stacked areas that show how the mix shifts over time.', ['Effort mix', 'Revenue streams', 'Traffic sources'], true],
+    ['structure', 'voronoi', 'Voronoi Treegraph', 'Hierarchy', '#ff595e', 'Show how a total breaks down across up to three levels, as a circle of organic cells.', ['Budget breakdown', 'Portfolio mix', 'Org structure']],
+    ['structure', 'sankey', 'Flow Diagram', 'Flow', '#6a4c93', 'Follow money, effort or people as they split and merge from stage to stage.', ['Funding to spend', 'User journeys', 'Resourcing']],
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const filters = document.getElementById('filters');
+  const groupsEl = document.getElementById('groups');
+
+  function card([, id, name, badge, color, desc, chips, isNew]) {
+    return `<a class="card" href="tools/${id}/" style="--c:${color}">
+      <div class="thumb"><span class="badge">${esc(badge)}</span>${isNew ? '<span class="new">NEW</span>' : ''}
+        <img src="assets/thumbs/${id}.png" alt="${esc(name)} preview" loading="lazy"></div>
+      <div class="body">
+        <h3>${esc(name)} <span class="go">→</span></h3>
+        <p>${esc(desc)}</p>
+        <div class="chips">${chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div>
+      </div>
+    </a>`;
+  }
+
+  function render(filter) {
+    const shown = GROUPS.filter((g) => filter === 'all' || g.id === filter);
+    groupsEl.innerHTML = shown.map((g) => `
+      <section class="group" id="${g.id}">
+        <h2>${esc(g.name)}</h2>
+        <p class="lede">${esc(g.lede)}</p>
+        <div class="grid">${TOOLS.filter((t) => t[0] === g.id).map(card).join('')}</div>
+      </section>`).join('');
+    [...filters.querySelectorAll('button')].forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === filter));
+  }
+
+  filters.innerHTML =
+    `<button type="button" data-f="all">All<span class="n">${TOOLS.length}</span></button>` +
+    GROUPS.map((g) => `<button type="button" data-f="${g.id}">${esc(g.name)}<span class="n">${TOOLS.filter((t) => t[0] === g.id).length}</span></button>`).join('') +
+    `<span class="count">${TOOLS.length} tools</span>`;
+  filters.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    render(b.dataset.f);
+    history.replaceState(null, '', b.dataset.f === 'all' ? location.pathname : '#' + b.dataset.f);
+  });
+  const start = location.hash.slice(1);
+  render(GROUPS.some((g) => g.id === start) ? start : 'all');
+</script>
 </body>
 </html>

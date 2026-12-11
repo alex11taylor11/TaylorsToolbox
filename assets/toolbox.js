@@ -328,5 +328,53 @@
     return tb;
   }
 
-  window.Toolbox = { init, colors, textColorFor, fmt, esc, num, parseDate, PALETTES };
+  // Compact numbers: 1,234 → 1.2k, 3,400,000 → 3.4M.
+  const short = (v) => {
+    const a = Math.abs(v);
+    if (a >= 1e9) return d3.format('.3~s')(v).replace('G', 'B');
+    if (a >= 1e4) return d3.format('.3~s')(v);
+    return fmt(Math.round(v * 100) / 100);
+  };
+
+  // Format with a unit such as "$", "m", "%", "$m" or "hrs": currency symbols go in front.
+  function withUnit(v, unit, f = fmt) {
+    unit = (unit || '').trim();
+    const m = unit.match(/^([$£€¥₹]?)(.*)$/);
+    const pre = m[1], post = m[2];
+    const s = f(Math.abs(v));
+    return (v < 0 ? '−' : '') + pre + s + (post ? (/^[%a-zA-Z]{1,2}$/.test(post) ? post : ' ' + post) : '');
+  }
+
+  // Darker version of a colour for text on white.
+  function ink(c, max = 0.32) { const h = d3.hsl(c); h.l = Math.min(h.l, max); return h.formatHex(); }
+
+  // Spread label y positions so none sit closer than gap (keeps order).
+  function spread(ys, gap, lo = -Infinity, hi = Infinity) {
+    const idx = ys.map((y, i) => i).sort((a, b) => ys[a] - ys[b]);
+    const out = ys.slice();
+    for (let pass = 0; pass < 60; pass++) {
+      let moved = false;
+      for (let k = 1; k < idx.length; k++) {
+        const a = idx[k - 1], b = idx[k];
+        const d = out[b] - out[a];
+        if (d < gap) { const s = (gap - d) / 2; out[a] -= s; out[b] += s; moved = true; }
+      }
+      idx.forEach((i) => { out[i] = Math.max(lo, Math.min(hi, out[i])); });
+      if (!moved) break;
+    }
+    return out;
+  }
+
+  // Small seeded random generator for sample data.
+  function rng(seed) {
+    let a = seed | 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  window.Toolbox = { init, colors, textColorFor, fmt, esc, num, parseDate, PALETTES, short, withUnit, ink, spread, rng };
 })();

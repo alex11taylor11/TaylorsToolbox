@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery Forecast · Taylor's Toolbox</title>
+<link rel="stylesheet" href="../../assets/toolbox.css">
+</head>
+<body>
+<main class="app">
+  <!-- LEFT: data entry -->
+  <section class="panel data-panel">
+    <header class="panel-head">
+      <a class="crumb" href="../../"><span class="mark">T</span> Taylor's Toolbox</a>
+      <h1>Delivery Forecast</h1>
+      <p class="hint">One row per sprint: total scope and work completed so far (both cumulative, e.g. story points). The chart projects best and worst case finish dates from recent velocity.</p>
+    </header>
+
+    <div class="table-wrap">
+      <table id="data-table"><thead></thead><tbody></tbody></table>
+    </div>
+
+    <div class="row-actions">
+      <button id="add-row" type="button">+ Add row</button>
+      <button id="sample" type="button">Load sample</button>
+      <button id="clear" type="button" class="ghost">Clear all</button>
+    </div>
+
+    <div class="options">
+      <label>Palette <select id="palette"></select></label>
+      <label>Velocity from
+        <select id="window">
+          <option value="3">Last 3 sprints</option>
+          <option value="5">Last 5 sprints</option>
+          <option value="all">All sprints</option>
+        </select>
+      </label>
+      <label>Scope
+        <select id="scope-trend">
+          <option value="flat">Stays as is</option>
+          <option value="trend">Keeps growing</option>
+        </select>
+      </label>
+      <label>Unit <input type="text" id="unit" value="pts" placeholder="e.g. pts"></label>
+    </div>
+
+    <div class="generate-bar">
+      <button id="generate" type="button" class="primary">Generate</button>
+      <span id="status" class="status"></span>
+    </div>
+  </section>
+
+  <!-- RIGHT: graph -->
+  <section class="panel graph-panel">
+    <div class="graph-tools">
+      <button id="dl-svg" type="button">Download SVG</button>
+      <button id="dl-png" type="button">Download PNG</button>
+    </div>
+    <div id="chart"></div>
+    <div id="tooltip" class="tooltip" hidden></div>
+  </section>
+</main>
+
+<script src="../../lib/d3.min.js"></script>
+<script src="../../assets/toolbox.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
