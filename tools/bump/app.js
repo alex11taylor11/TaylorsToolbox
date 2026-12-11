@@ -26,6 +26,11 @@
     storageKey: 'toolbox-bump-v1',
     filename: 'bump-chart',
     sample: SAMPLE,
+    slide: {
+      title: "Product B climbed from 4th to 1st in five years",
+      subtitle: "Product ranking by annual revenue, 2021–2026",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Period', placeholder: 'e.g. 2026', cls: 'narrow' },
       { label: 'Item', placeholder: 'e.g. Product A' },

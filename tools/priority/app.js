@@ -35,6 +35,11 @@
     storageKey: 'toolbox-priority-v1',
     filename: 'priority-matrix',
     sample: SAMPLE,
+    slide: {
+      title: "Five quick wins can be delivered without major investment",
+      subtitle: "Initiatives scored on impact and effort (1–10); bubble size = annual value ($k)",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Initiative', placeholder: 'e.g. Referral programme' },
       { label: 'Theme', placeholder: 'e.g. Growth' },

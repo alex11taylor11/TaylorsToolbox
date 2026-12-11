@@ -37,6 +37,11 @@
     storageKey: 'toolbox-race-v1',
     filename: 'bar-chart-race',
     sample: SAMPLE,
+    slide: {
+      title: "Mobile overtook every other channel in under two years",
+      subtitle: "Customer interactions by channel (thousands per quarter)",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Period', placeholder: 'e.g. 2026', cls: 'narrow' },
       { label: 'Item', placeholder: 'e.g. Mobile app' },
@@ -51,6 +56,12 @@
     if (timer) { stop(); return; }
     if (+scrub.value >= state.frames.length - 1) scrub.value = 0;
     start();
+  });
+  // Space plays/pauses (handy when presenting)
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== ' ' || e.target.matches('input, textarea, select, button')) return;
+    e.preventDefault();
+    play.click();
   });
   scrub.addEventListener('input', () => { if (!state) return; stop(); state.draw(+scrub.value, 0); });
 

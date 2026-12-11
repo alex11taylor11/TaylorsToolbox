@@ -19,6 +19,11 @@
     storageKey: 'toolbox-benefits-v1',
     filename: 'benefits-realisation',
     sample: SAMPLE,
+    slide: {
+      title: "Benefits are 10% behind plan today but forecast to finish 3% ahead",
+      subtitle: "Cumulative benefits realised vs business case ($m)",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Period', placeholder: 'e.g. Q1 FY27' },
       { label: 'Planned', placeholder: '0', cls: 'num' },

@@ -21,6 +21,11 @@
     storageKey: 'toolbox-slope-v1',
     filename: 'slope-chart',
     sample: SAMPLE,
+    slide: {
+      title: "Digital adoption jumped 19 points while on-time delivery slipped",
+      subtitle: "Key measures, FY25 vs FY26 (%)",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Item', placeholder: 'e.g. NPS' },
       { label: 'Before', placeholder: '0', cls: 'opt num', editable: true },

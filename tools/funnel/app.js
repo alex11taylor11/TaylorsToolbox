@@ -17,6 +17,11 @@
     storageKey: 'toolbox-funnel-v1',
     filename: 'conversion-funnel',
     sample: SAMPLE,
+    slide: {
+      title: "Two-thirds of visitors leave before starting sign-up",
+      subtitle: "Customer acquisition funnel, last 90 days",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Stage', placeholder: 'e.g. Signed up' },
       { label: 'Value', placeholder: '0', cls: 'num' },

@@ -19,6 +19,11 @@
     storageKey: 'toolbox-marimekko-v1',
     filename: 'marimekko',
     sample: SAMPLE,
+    slide: {
+      title: "We lead mid-market but trail Competitor X in the largest segment",
+      subtitle: "Market size and share by customer segment ($m)",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Segment', placeholder: 'e.g. Enterprise' },
       { label: 'Player', placeholder: 'e.g. Us' },

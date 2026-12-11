@@ -31,6 +31,11 @@
     storageKey: 'toolbox-calendar-v1',
     filename: 'calendar-heatmap',
     sample: SAMPLE,
+    slide: {
+      title: "Deployments peaked in the September–November launch window",
+      subtitle: "Production deployments per day, 2026",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Date', placeholder: 'YYYY-MM-DD', cls: 'date' },
       { label: 'Value', placeholder: '0', cls: 'num' },
@@ -54,7 +59,8 @@
     if (!byDay.size) { tb.setStatus('Add some dated rows.', true); tb.drawEmpty(); return; }
 
     const unit = document.getElementById('unit').value.trim();
-    const interp = SCHEMES[document.getElementById('scheme').value] || SCHEMES.greens;
+    const b = tb.brand();
+    const interp = b ? d3.interpolateLab('#f1f3f5', b.colors[0]) : SCHEMES[document.getElementById('scheme').value] || SCHEMES.greens;
     const mon = document.getElementById('week-start').value === '1';
     const week = mon ? d3.timeMonday : d3.timeSunday;
     const dayIdx = (d) => (mon ? (d.getDay() + 6) % 7 : d.getDay());

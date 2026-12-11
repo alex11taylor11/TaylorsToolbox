@@ -18,6 +18,11 @@
     storageKey: 'toolbox-okr-v1',
     filename: 'okr-rings',
     sample: SAMPLE,
+    slide: {
+      title: "Two key results need urgent attention: new markets and P1 escapes",
+      subtitle: "OKR progress at week 8 of 13 (expected progress 60%)",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Objective', placeholder: 'e.g. Grow revenue' },
       { label: 'Key result', placeholder: 'e.g. ARR to $40m' },

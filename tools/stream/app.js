@@ -25,6 +25,11 @@
     storageKey: 'toolbox-stream-v1',
     filename: 'streamgraph',
     sample: SAMPLE,
+    slide: {
+      title: "AI features grew from nothing to the largest area of effort",
+      subtitle: "Engineering effort by area (FTE), January – December",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Period', placeholder: 'e.g. Jan', cls: 'narrow' },
       { label: 'Series', placeholder: 'e.g. Mobile' },

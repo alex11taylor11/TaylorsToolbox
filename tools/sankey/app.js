@@ -28,6 +28,11 @@
     storageKey: 'toolbox-sankey-v1',
     filename: 'flow-diagram',
     sample: SAMPLE,
+    slide: {
+      title: "Over half of the product budget goes to Build",
+      subtitle: "Funding sources through to spend categories, FY27 ($k)",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Source', placeholder: 'From' },
       { label: 'Target', placeholder: 'To' },

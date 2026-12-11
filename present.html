@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present · Taylor's Toolbox</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: radial-gradient(120% 120% at 50% 0%, #2b2b33 0%, #141418 70%);
+    color: #fff; font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+  body.hide-cursor, body.hide-cursor iframe { cursor: none; }
+
+  .bar {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 8px; border-radius: 14px;
+    background: rgba(20, 20, 24, 0.82); backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  body.idle .bar { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+  .bar button, .bar a, .bar select {
+    font: inherit; color: #fff; background: transparent; border: 0; border-radius: 9px;
+    padding: 7px 11px; cursor: pointer; text-decoration: none;
+  }
+  .bar button:hover, .bar a:hover, .bar select:hover { background: rgba(255, 255, 255, 0.12); }
+  .bar select option { color: #1d1d1f; }
+  .bar .nav { font-size: 18px; line-height: 1; padding: 6px 12px; }
+  .bar .where { min-width: 210px; text-align: center; padding: 0 6px; }
+  .bar .where b { display: block; font-size: 14px; }
+  .bar .where small { opacity: 0.6; font-size: 12px; }
+  .bar .sep { width: 1px; align-self: stretch; background: rgba(255, 255, 255, 0.15); margin: 4px 2px; }
+
+  .help {
+    position: fixed; top: 16px; right: 18px; font-size: 12.5px; color: rgba(255, 255, 255, 0.55);
+    transition: opacity 0.3s; text-align: right;
+  }
+  body.idle .help { opacity: 0; }
+  kbd {
+    font: inherit; font-size: 11.5px; padding: 1px 6px; border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.3); margin: 0 1px;
+  }
+  .empty {
+    position: fixed; inset: 0; display: grid; place-items: center; text-align: center; color: rgba(255,255,255,.8);
+  }
+</style>
+</head>
+<body>
+<iframe id="slide" title="Chart" allow="fullscreen"></iframe>
+
+<div class="help" id="help"><kbd>←</kbd><kbd>→</kbd> or clicker to move · <kbd>F</kbd> full screen · <kbd>Esc</kbd> exit<span id="race-help"><br><kbd>Space</kbd> plays the race</span></div>
+
+<div class="bar" id="bar">
+  <a id="exit" href="index.html" title="Exit (Esc)">✕ Exit</a>
+  <span class="sep"></span>
+  <button class="nav" id="prev" title="Previous (←)" aria-label="Previous chart">‹</button>
+  <div class="where"><b id="name"></b><small id="pos"></small></div>
+  <button class="nav" id="next" title="Next (→)" aria-label="Next chart">›</button>
+  <span class="sep"></span>
+  <select id="deck" title="Which charts to show">
+    <option value="mine">My charts</option>
+    <option value="all">All 20 tools</option>
+  </select>
+  <button id="fs" title="Full screen (F)">⛶ Full screen</button>
+  <a id="edit" title="Edit this chart">✎ Edit</a>
+</div>
+
+<script src="assets/tools.js"></script>
+<script>
+  (function () {
+    'use strict';
+    const { TOOLS, used } = window.ToolboxTools;
+    const frame = document.getElementById('slide');
+    const $ = (id) => document.getElementById(id);
+    const DECK_KEY = 'toolbox-present-deck';
+
+    const start = decodeURIComponent(location.hash.slice(1));
+    const mine = TOOLS.filter((t) => used(t.id) || t.id === start);
+    let mode = localStorage.getItem(DECK_KEY) || 'mine';
+    if (mode === 'mine' && mine.length < 1) mode = 'all';
+    $('deck').value = mode;
+    $('deck').querySelector('option[value="mine"]').textContent = `My charts (${mine.length})`;
+
+    let deck = mode === 'mine' ? mine : TOOLS;
+    let i = Math.max(0, deck.findIndex((t) => t.id === start));
+    const back = TOOLS.some((t) => t.id === start) ? `tools/${start}/` : 'index.html';
+    $('exit').href = back;
+
+    function show() {
+      const t = deck[i];
+      if (!t) { frame.removeAttribute('src'); return; }
+      frame.src = `tools/${t.id}/?present=1`;
+      $('name').textContent = t.name;
+      $('pos').textContent = `${i + 1} of ${deck.length}`;
+      $('edit').href = `tools/${t.id}/`;
+      $('race-help').hidden = t.id !== 'race';
+      history.replaceState(null, '', '#' + t.id);
+      document.title = `${t.name} · Present`;
+      wake();
+    }
+    function go(d) {
+      if (!deck.length) return;
+      i = (i + d + deck.length) % deck.length;
+      show();
+    }
+    function toggleFs() {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => {});
+    }
+    function exit() {
+      if (document.fullscreenElement) { document.exitFullscreen(); return; }
+      location.href = $('exit').href;
+    }
+    function key(k) {
+      if (k === 'ArrowRight' || k === 'PageDown') go(1);
+      else if (k === 'ArrowLeft' || k === 'PageUp') go(-1);
+      else if (k === 'Home') { i = 0; show(); }
+      else if (k === 'End') { i = deck.length - 1; show(); }
+      else if (k === 'f' || k === 'F') toggleFs();
+      else if (k === 'Escape') exit();
+    }
+
+    $('prev').addEventListener('click', () => go(-1));
+    $('next').addEventListener('click', () => go(1));
+    $('fs').addEventListener('click', toggleFs);
+    $('deck').addEventListener('change', () => {
+      mode = $('deck').value;
+      localStorage.setItem(DECK_KEY, mode);
+      const cur = deck[i] && deck[i].id;
+      deck = mode === 'mine' ? mine : TOOLS;
+      i = Math.max(0, deck.findIndex((t) => t.id === cur));
+      show();
+    });
+    document.addEventListener('fullscreenchange', () => {
+      $('fs').textContent = document.fullscreenElement ? '⛶ Exit full screen' : '⛶ Full screen';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.target.matches('select')) return;
+      key(e.key);
+    });
+    // keys pressed while the chart has focus come from the chart page
+    window.addEventListener('message', (e) => {
+      if (e.source === frame.contentWindow && e.data && e.data.toolboxKey) key(e.data.toolboxKey);
+    });
+    // after clicking the chart, keep keys working by handing focus back when it loads
+    frame.addEventListener('load', () => { try { frame.contentWindow.focus(); } catch (err) { /* ignore */ } });
+
+    // hide the controls when the mouse is still
+    let idle;
+    function wake() {
+      document.body.classList.remove('idle', 'hide-cursor');
+      clearTimeout(idle);
+      idle = setTimeout(() => { if (!$('bar').matches(':hover')) document.body.classList.add('idle', 'hide-cursor'); }, 2600);
+    }
+    document.addEventListener('mousemove', wake);
+    window.addEventListener('message', wake);
+    frame.addEventListener('load', () => {
+      try { frame.contentDocument.addEventListener('mousemove', wake); } catch (err) { /* other origin: ignore */ }
+    });
+
+    if (!deck.length) {
+      document.body.insertAdjacentHTML('beforeend', '<div class="empty">No charts to show yet. Open a tool and enter some data first.</div>');
+    }
+    show();
+  })();
+</script>
+</body>
+</html>
