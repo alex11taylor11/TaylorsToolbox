@@ -3,85 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voronoi Treegraph Maker</title>
-<link rel="stylesheet" href="style.css">
+<title>Taylor's Toolbox</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6b6b72;
+    --line: #e3e1dc;
+    --accent: #5b4bff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 56px 32px 64px; }
+
+  header.hero { display: flex; align-items: center; gap: 22px; margin-bottom: 40px; }
+  .logo {
+    flex: none; width: 72px; height: 72px; border-radius: 20px;
+    display: grid; place-items: center;
+    background: conic-gradient(from 210deg, #ff595e, #ffca3a, #8ac926, #1982c4, #6a4c93, #ff595e);
+    box-shadow: 0 10px 30px rgba(91, 75, 255, 0.25);
+  }
+  .logo span {
+    width: 52px; height: 52px; border-radius: 14px; background: #fff;
+    display: grid; place-items: center; font-weight: 900; font-size: 30px; color: var(--accent);
+  }
+  h1 { margin: 0; font-size: clamp(30px, 4.2vw, 46px); letter-spacing: -0.025em; line-height: 1.05; }
+  .tagline { margin: 6px 0 0; color: var(--muted); font-size: 17px; }
+
+  .grid {
+    display: grid; gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  }
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; text-decoration: none; color: inherit;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(29, 29, 31, 0.12);
+    border-color: color-mix(in srgb, var(--c) 45%, var(--line));
+    outline: none;
+  }
+  .thumb {
+    position: relative; aspect-ratio: 16 / 10; padding: 16px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--c) 16%, transparent), transparent 60%),
+      #fbfaf8;
+    border-bottom: 1px solid var(--line);
+  }
+  .thumb img {
+    position: absolute; inset: 18px 18px 14px; width: calc(100% - 36px); height: calc(100% - 32px);
+    object-fit: contain;
+    border-radius: 8px; transition: transform 0.25s ease;
+  }
+  .card:hover .thumb img { transform: scale(1.03); }
+  .badge {
+    position: absolute; z-index: 1; top: 12px; left: 12px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 999px; color: #fff; background: var(--c);
+  }
+  .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .body h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: space-between; }
+  .body h2 .go { color: var(--c); font-size: 20px; transition: transform 0.18s; }
+  .card:hover .go { transform: translateX(4px); }
+  .body p { margin: 0; color: var(--muted); font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .chips span {
+    font-size: 12px; padding: 3px 9px; border-radius: 999px;
+    background: color-mix(in srgb, var(--c) 10%, #fff); color: color-mix(in srgb, var(--c) 70%, #1d1d1f);
+  }
+
+  footer { margin-top: 44px; color: var(--muted); font-size: 13px; text-align: center; }
+  @media (max-width: 520px) {
+    .wrap { padding: 32px 18px 40px; }
+    header.hero { gap: 14px; }
+    .logo { width: 56px; height: 56px; border-radius: 16px; }
+    .logo span { width: 40px; height: 40px; font-size: 22px; border-radius: 11px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
-<main class="app">
-  <!-- LEFT: data entry -->
-  <section class="panel data-panel">
-    <header class="panel-head">
-      <h1>Voronoi Treegraph Maker</h1>
-      <p class="hint">Enter up to 3 levels. Leave Level 2/3 blank for shallower branches. Paste rows straight from a spreadsheet (Level 1 · Level 2 · Level 3 · Value).</p>
-    </header>
-
-    <div class="table-wrap">
-      <table id="data-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Level 1</th>
-            <th>Level 2</th>
-            <th>Level 3</th>
-            <th class="num">Value</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+<div class="wrap">
+  <header class="hero">
+    <div class="logo" aria-hidden="true"><span>T</span></div>
+    <div>
+      <h1>Taylor's Toolbox</h1>
+      <p class="tagline">Graph makers for product and project work. Type or paste data on the left, get a chart on the right.</p>
     </div>
+  </header>
 
-    <div class="row-actions">
-      <button id="add-row" type="button">+ Add row</button>
-      <button id="sample" type="button">Load sample</button>
-      <button id="clear" type="button" class="ghost">Clear all</button>
-    </div>
+  <main class="grid">
+    <a class="card" href="tools/voronoi/" style="--c:#ff595e">
+      <div class="thumb"><span class="badge">Hierarchy</span><img src="assets/thumbs/voronoi.png" alt="Circular Voronoi treegraph preview"></div>
+      <div class="body">
+        <h2>Voronoi Treegraph <span class="go">→</span></h2>
+        <p>Show how a total breaks down across up to three levels, as a circle of organic cells.</p>
+        <div class="chips"><span>Budget breakdown</span><span>Portfolio mix</span><span>Org structure</span></div>
+      </div>
+    </a>
 
-    <div class="options">
-      <label>Palette
-        <select id="palette">
-          <option value="vivid">Vivid</option>
-          <option value="pastel">Pastel</option>
-          <option value="ocean">Ocean</option>
-          <option value="sunset">Sunset</option>
-          <option value="forest">Forest</option>
-          <option value="rainbow">Rainbow</option>
-          <option value="mono">Monochrome</option>
-        </select>
-      </label>
-      <label>Labels
-        <select id="labels">
-          <option value="leaf">Deepest level</option>
-          <option value="top">Level 1 only</option>
-          <option value="both">Level 1 (around rim) + deepest</option>
-          <option value="none">None</option>
-        </select>
-      </label>
-      <label class="check"><input type="checkbox" id="show-values"> Show values</label>
-    </div>
+    <a class="card" href="tools/roadmap/" style="--c:#1982c4">
+      <div class="thumb"><span class="badge">Timeline</span><img src="assets/thumbs/roadmap.png" alt="Roadmap timeline preview"></div>
+      <div class="body">
+        <h2>Roadmap Timeline <span class="go">→</span></h2>
+        <p>Workstream swimlanes with progress bars, milestones and a live "today" line.</p>
+        <div class="chips"><span>Project plans</span><span>Release roadmaps</span><span>Status reports</span></div>
+      </div>
+    </a>
 
-    <div class="generate-bar">
-      <button id="generate" type="button" class="primary">Generate</button>
-      <button id="reshuffle" type="button" title="Same data, new cell arrangement">↻ New layout</button>
-      <span id="status" class="status"></span>
-    </div>
-  </section>
+    <a class="card" href="tools/sankey/" style="--c:#6a4c93">
+      <div class="thumb"><span class="badge">Flow</span><img src="assets/thumbs/sankey.png" alt="Sankey flow diagram preview"></div>
+      <div class="body">
+        <h2>Flow Diagram <span class="go">→</span></h2>
+        <p>Follow money, effort or people as they split and merge from stage to stage.</p>
+        <div class="chips"><span>Funding to spend</span><span>User journeys</span><span>Resourcing</span></div>
+      </div>
+    </a>
 
-  <!-- RIGHT: graph -->
-  <section class="panel graph-panel">
-    <div class="graph-tools">
-      <button id="dl-svg" type="button">Download SVG</button>
-      <button id="dl-png" type="button">Download PNG</button>
-    </div>
-    <div id="chart"></div>
-    <div id="tooltip" class="tooltip" hidden></div>
-  </section>
-</main>
+    <a class="card" href="tools/priority/" style="--c:#2a9d8f">
+      <div class="thumb"><span class="badge">Prioritise</span><img src="assets/thumbs/priority.png" alt="Impact versus effort priority matrix preview"></div>
+      <div class="body">
+        <h2>Priority Matrix <span class="go">→</span></h2>
+        <p>Plot initiatives by impact and effort to find quick wins, big bets and time sinks.</p>
+        <div class="chips"><span>Backlog triage</span><span>Roadmap planning</span><span>Workshops</span></div>
+      </div>
+    </a>
 
-<script src="lib/d3.min.js"></script>
-<script src="lib/d3-weighted-voronoi.min.js"></script>
-<script src="lib/d3-voronoi-map.min.js"></script>
-<script src="lib/d3-voronoi-treemap.min.js"></script>
-<script src="app.js"></script>
+    <a class="card" href="tools/radar/" style="--c:#f8961e">
+      <div class="thumb"><span class="badge">Compare</span><img src="assets/thumbs/radar.png" alt="Comparison radar chart preview"></div>
+      <div class="body">
+        <h2>Comparison Radar <span class="go">→</span></h2>
+        <p>Score up to four options across shared criteria and see each one's shape side by side.</p>
+        <div class="chips"><span>Vendor selection</span><span>Option appraisal</span><span>Team health</span></div>
+      </div>
+    </a>
+  </main>
+
+  <footer>Everything runs in your browser. Your tables are saved on this device only. Each chart downloads as SVG or PNG.</footer>
+</div>
 </body>
 </html>

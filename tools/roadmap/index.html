@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap Timeline · Taylor's Toolbox</title>
+<link rel="stylesheet" href="../../assets/toolbox.css">
+</head>
+<body>
+<main class="app">
+  <!-- LEFT: data entry -->
+  <section class="panel data-panel">
+    <header class="panel-head">
+      <a class="crumb" href="../../"><span class="mark">T</span> Taylor's Toolbox</a>
+      <h1>Roadmap Timeline</h1>
+      <p class="hint">One row per piece of work. Group rows into workstreams, give a start and end date (2026-03-14 or 14/03/2026), and a % done. Leave End blank for a milestone ◆.</p>
+    </header>
+
+    <div class="table-wrap">
+      <table id="data-table"><thead></thead><tbody></tbody></table>
+    </div>
+
+    <div class="row-actions">
+      <button id="add-row" type="button">+ Add row</button>
+      <button id="sample" type="button">Load sample</button>
+      <button id="clear" type="button" class="ghost">Clear all</button>
+    </div>
+
+    <div class="options">
+      <label>Palette <select id="palette"></select></label>
+      <label>Scale
+        <select id="scale">
+          <option value="auto">Auto</option>
+          <option value="week">Weeks</option>
+          <option value="month">Months</option>
+          <option value="quarter">Quarters</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="show-today" checked> Today line</label>
+      <label class="check"><input type="checkbox" id="show-pct" checked> Show % done</label>
+    </div>
+
+    <div class="generate-bar">
+      <button id="generate" type="button" class="primary">Generate</button>
+      <span id="status" class="status"></span>
+    </div>
+  </section>
+
+  <!-- RIGHT: graph -->
+  <section class="panel graph-panel">
+    <div class="graph-tools">
+      <button id="dl-svg" type="button">Download SVG</button>
+      <button id="dl-png" type="button">Download PNG</button>
+    </div>
+    <div id="chart"></div>
+    <div id="tooltip" class="tooltip" hidden></div>
+  </section>
+</main>
+
+<script src="../../lib/d3.min.js"></script>
+<script src="../../assets/toolbox.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
