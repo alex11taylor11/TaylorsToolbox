@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow Diagram (Sankey) · Taylor's Toolbox</title>
+<link rel="stylesheet" href="../../assets/toolbox.css">
+</head>
+<body>
+<main class="app">
+  <!-- LEFT: data entry -->
+  <section class="panel data-panel">
+    <header class="panel-head">
+      <a class="crumb" href="../../"><span class="mark">T</span> Taylor's Toolbox</a>
+      <h1>Flow Diagram (Sankey)</h1>
+      <p class="hint">One row per flow: where it comes from, where it goes, and how much. Chain rows (A → B, B → C) to build multi-stage flows such as budget, effort or user journeys.</p>
+    </header>
+
+    <div class="table-wrap">
+      <table id="data-table"><thead></thead><tbody></tbody></table>
+    </div>
+
+    <div class="row-actions">
+      <button id="add-row" type="button">+ Add row</button>
+      <button id="sample" type="button">Load sample</button>
+      <button id="clear" type="button" class="ghost">Clear all</button>
+    </div>
+
+    <div class="options">
+      <label>Palette <select id="palette"></select></label>
+      <label>Link colour
+        <select id="link-color">
+          <option value="gradient">Gradient</option>
+          <option value="source">From source</option>
+          <option value="target">From target</option>
+          <option value="grey">Grey</option>
+        </select>
+      </label>
+      <label>Align
+        <select id="align">
+          <option value="justify">Justify</option>
+          <option value="left">Left</option>
+          <option value="right">Right</option>
+          <option value="center">Centre</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="show-values" checked> Show values</label>
+    </div>
+
+    <div class="generate-bar">
+      <button id="generate" type="button" class="primary">Generate</button>
+      <span id="status" class="status"></span>
+    </div>
+  </section>
+
+  <!-- RIGHT: graph -->
+  <section class="panel graph-panel">
+    <div class="graph-tools">
+      <button id="dl-svg" type="button">Download SVG</button>
+      <button id="dl-png" type="button">Download PNG</button>
+    </div>
+    <div id="chart"></div>
+    <div id="tooltip" class="tooltip" hidden></div>
+  </section>
+</main>
+
+<script src="../../lib/d3.min.js"></script>
+<script src="../../lib/d3-sankey.min.js"></script>
+<script src="../../assets/toolbox.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
