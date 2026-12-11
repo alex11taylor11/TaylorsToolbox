@@ -1,16 +1,31 @@
 # Taylor's Toolbox
 
-A small PM toolbox of graph makers. Each tool works the same way: type or paste data into the table on the left, press **Generate**, and the chart appears on the right.
+A PM toolbox of 20 graph makers. Each tool works the same way: type or paste data into the table on the left, press **Generate**, and the chart appears on the right.
 
-| Tool | Folder | Good for |
-|---|---|---|
-| **Voronoi Treegraph** | `tools/voronoi/` | Breaking a total down across up to 3 levels (budget, portfolio, org) |
-| **Roadmap Timeline** | `tools/roadmap/` | Workstream swimlanes with progress, milestones and a today line |
-| **Flow Diagram (Sankey)** | `tools/sankey/` | Money, effort or people flowing between stages |
-| **Priority Matrix** | `tools/priority/` | Impact vs effort: quick wins, big bets, fill-ins, time sinks |
-| **Comparison Radar** | `tools/radar/` | Scoring up to 4 options across shared criteria |
+| Group | Tool | Folder | Good for |
+|---|---|---|---|
+| Board pack | **KPI Scorecard** | `tools/scorecard/` | Latest value, sparkline and RAG status for each KPI |
+| Board pack | **Waterfall Bridge** | `tools/waterfall/` | Explaining how one total became another |
+| Board pack | **Risk Heatmap** | `tools/risk/` | Likelihood × impact, with arrows showing which way risks moved |
+| Board pack | **Benefits Realisation** | `tools/benefits/` | Planned vs actual vs forecast benefit, gap shaded |
+| Board pack | **OKR Progress Rings** | `tools/okr/` | Progress on each objective's key results |
+| Plan & deliver | **Roadmap Timeline** | `tools/roadmap/` | Workstream swimlanes with progress, milestones and a today line |
+| Plan & deliver | **Delivery Forecast** | `tools/forecast/` | Burn-up with best / likely / worst finish from velocity |
+| Plan & deliver | **Dependency Wheel** | `tools/dependency/` | Which teams depend on which (chord diagram) |
+| Plan & deliver | **Calendar Heatmap** | `tools/calendar/` | Daily activity across a year |
+| Prioritise & decide | **Priority Matrix** | `tools/priority/` | Impact vs effort: quick wins, big bets, fill-ins, time sinks |
+| Prioritise & decide | **Comparison Radar** | `tools/radar/` | Scoring up to 4 options across shared criteria |
+| Prioritise & decide | **Slope Chart** | `tools/slope/` | Before vs after for each measure |
+| Customers & markets | **Conversion Funnel** | `tools/funnel/` | Step-by-step conversion and the biggest drop-off |
+| Customers & markets | **Marimekko Chart** | `tools/marimekko/` | Segment size and share in one chart |
+| Customers & markets | **Waffle Chart** | `tools/waffle/` | Shares as 100 squares, dots or people |
+| Trends over time | **Bar Chart Race** | `tools/race/` | Animated ranked bars over time |
+| Trends over time | **Bump Chart** | `tools/bump/` | Rankings changing over time |
+| Trends over time | **Streamgraph** | `tools/stream/` | How the mix shifts over time |
+| Structure & flow | **Voronoi Treegraph** | `tools/voronoi/` | Breaking a total down across up to 3 levels |
+| Structure & flow | **Flow Diagram (Sankey)** | `tools/sankey/` | Money, effort or people flowing between stages |
 
-The home page (`index.html`) links to each tool with a thumbnail.
+The home page (`index.html`) groups the tools with thumbnails and filter buttons. To add a tool, add a line to the `TOOLS` list in `index.html`, a folder in `tools/`, and a thumbnail in `assets/thumbs/`.
 
 ## Use it
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OKR Progress Rings · Taylor's Toolbox</title>
+<link rel="stylesheet" href="../../assets/toolbox.css">
+</head>
+<body>
+<main class="app">
+  <!-- LEFT: data entry -->
+  <section class="panel data-panel">
+    <header class="panel-head">
+      <a class="crumb" href="../../"><span class="mark">T</span> Taylor's Toolbox</a>
+      <h1>OKR Progress Rings</h1>
+      <p class="hint">One row per key result: its objective, name and % progress. Each objective becomes a set of rings. Set “Expected now” to show where you should be by this point in the period.</p>
+    </header>
+
+    <div class="table-wrap">
+      <table id="data-table"><thead></thead><tbody></tbody></table>
+    </div>
+
+    <div class="row-actions">
+      <button id="add-row" type="button">+ Add row</button>
+      <button id="sample" type="button">Load sample</button>
+      <button id="clear" type="button" class="ghost">Clear all</button>
+    </div>
+
+    <div class="options">
+      <label>Palette <select id="palette"></select></label>
+      <label>Expected now % <input type="text" id="expected" value="60" placeholder="e.g. 60"></label>
+      <label class="check"><input type="checkbox" id="show-expected" checked> Expected marker</label>
+    </div>
+
+    <div class="generate-bar">
+      <button id="generate" type="button" class="primary">Generate</button>
+      <span id="status" class="status"></span>
+    </div>
+  </section>
+
+  <!-- RIGHT: graph -->
+  <section class="panel graph-panel">
+    <div class="graph-tools">
+      <button id="dl-svg" type="button">Download SVG</button>
+      <button id="dl-png" type="button">Download PNG</button>
+    </div>
+    <div id="chart"></div>
+    <div id="tooltip" class="tooltip" hidden></div>
+  </section>
+</main>
+
+<script src="../../lib/d3.min.js"></script>
+<script src="../../assets/toolbox.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar Heatmap · Taylor's Toolbox</title>
+<link rel="stylesheet" href="../../assets/toolbox.css">
+</head>
+<body>
+<main class="app">
+  <!-- LEFT: data entry -->
+  <section class="panel data-panel">
+    <header class="panel-head">
+      <a class="crumb" href="../../"><span class="mark">T</span> Taylor's Toolbox</a>
+      <h1>Calendar Heatmap</h1>
+      <p class="hint">One row per day (Date · Value). Several rows on the same date are added together. Paste a column of dates and counts straight from a spreadsheet.</p>
+    </header>
+
+    <div class="table-wrap">
+      <table id="data-table"><thead></thead><tbody></tbody></table>
+    </div>
+
+    <div class="row-actions">
+      <button id="add-row" type="button">+ Add row</button>
+      <button id="sample" type="button">Load sample</button>
+      <button id="clear" type="button" class="ghost">Clear all</button>
+    </div>
+
+    <div class="options">
+      <label>Colours
+        <select id="scheme">
+          <option value="blues">Blues</option>
+          <option value="greens">Greens</option>
+          <option value="purples">Purples</option>
+          <option value="oranges">Oranges</option>
+          <option value="heat">Heat</option>
+          <option value="viridis">Viridis</option>
+        </select>
+      </label>
+      <label>Weeks start
+        <select id="week-start">
+          <option value="1">Monday</option>
+          <option value="0">Sunday</option>
+        </select>
+      </label>
+      <label>Unit <input type="text" id="unit" value="deploys" placeholder="e.g. incidents"></label>
+    </div>
+
+    <div class="generate-bar">
+      <button id="generate" type="button" class="primary">Generate</button>
+      <span id="status" class="status"></span>
+    </div>
+  </section>
+
+  <!-- RIGHT: graph -->
+  <section class="panel graph-panel">
+    <div class="graph-tools">
+      <button id="dl-svg" type="button">Download SVG</button>
+      <button id="dl-png" type="button">Download PNG</button>
+    </div>
+    <div id="chart"></div>
+    <div id="tooltip" class="tooltip" hidden></div>
+  </section>
+</main>
+
+<script src="../../lib/d3.min.js"></script>
+<script src="../../assets/toolbox.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
