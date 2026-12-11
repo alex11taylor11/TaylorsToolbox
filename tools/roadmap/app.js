@@ -33,6 +33,11 @@
     storageKey: 'toolbox-roadmap-v1',
     filename: 'roadmap',
     sample: SAMPLE,
+    slide: {
+      title: "Discovery is complete; Build is now the critical path to a June go-live",
+      subtitle: "Programme roadmap by workstream, October 2026 – June 2027",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Workstream', placeholder: 'e.g. Build' },
       { label: 'Item', placeholder: 'e.g. Core features' },

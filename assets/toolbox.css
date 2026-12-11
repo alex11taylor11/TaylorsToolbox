@@ -191,3 +191,44 @@ td.date input { font-variant-numeric: tabular-nums; }
 .race-controls button.play:hover { filter: brightness(1.08); background: var(--accent); }
 .race-controls input[type="range"] { width: 150px; accent-color: var(--accent); }
 th.wide, td.wide { width: 34%; }
+
+/* ---------- Slide text, brand picker, present ---------- */
+.slide-text {
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px 10px; background: #faf9f7;
+}
+.slide-text summary {
+  cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--ink); list-style: none;
+  display: flex; align-items: baseline; gap: 8px;
+}
+.slide-text summary::before { content: '▸'; color: var(--muted); transition: transform .15s; display: inline-block; }
+.slide-text[open] summary::before { transform: rotate(90deg); }
+.slide-text summary .hint { font-weight: 400; color: var(--muted); font-size: 12px; }
+.slide-text input {
+  width: 100%; font: inherit; color: var(--ink); background: #fff;
+  padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; margin-top: 8px;
+}
+.slide-text input:focus { outline: none; border-color: var(--accent); }
+#slide-title { font-weight: 650; font-size: 14.5px; }
+.slide-row { display: flex; gap: 8px; }
+.slide-row input { flex: 1; min-width: 0; }
+
+.graph-tools { align-items: center; }
+.brand-pick {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted);
+  background: rgba(255,255,255,0.85); border: 1px solid var(--line); border-radius: 8px; padding: 2px 4px 2px 9px;
+}
+.brand-pick select { font: inherit; font-size: 12px; color: var(--ink); border: none; background: transparent; padding: 3px 2px; max-width: 150px; }
+.brand-pick.on { border-color: var(--accent); color: var(--accent); }
+.present-btn {
+  font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 8px; text-decoration: none;
+  background: var(--ink); color: #fff; border: 1px solid var(--ink);
+}
+.present-btn:hover { background: #000; }
+select:disabled { opacity: 0.75; cursor: not-allowed; }
+
+/* ---------- Presentation mode (inside the presenter) ---------- */
+html.presenting, body.presenting { background: transparent !important; overflow: hidden; }
+.presenting .app { grid-template-columns: 1fr; }
+.presenting .data-panel, .presenting .graph-tools { display: none !important; }
+.presenting .graph-panel { padding: 3vh 3vw 10vh; height: 100vh; }
+.presenting #chart > svg { filter: drop-shadow(0 18px 50px rgba(0,0,0,0.35)); border-radius: 4px; }

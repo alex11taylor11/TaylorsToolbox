@@ -23,6 +23,11 @@
     storageKey: 'toolbox-radar-v1',
     filename: 'comparison-radar',
     sample: SAMPLE,
+    slide: {
+      title: "Vendor A leads overall, but Vendor B is stronger on security and integration",
+      subtitle: "Option appraisal scored 1–10 by the evaluation panel",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Criterion', placeholder: 'e.g. Cost' },
       { label: 'Option A', placeholder: '–', cls: 'opt num', editable: true },

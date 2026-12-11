@@ -25,7 +25,7 @@ A PM toolbox of 20 graph makers. Each tool works the same way: type or paste dat
 | Structure & flow | **Voronoi Treegraph** | `tools/voronoi/` | Breaking a total down across up to 3 levels |
 | Structure & flow | **Flow Diagram (Sankey)** | `tools/sankey/` | Money, effort or people flowing between stages |
 
-The home page (`index.html`) groups the tools with thumbnails and filter buttons. To add a tool, add a line to the `TOOLS` list in `index.html`, a folder in `tools/`, and a thumbnail in `assets/thumbs/`.
+The home page (`index.html`) groups the tools with thumbnails and filter buttons. To add a tool, add a line to the `TOOLS` list in `assets/tools.js`, a folder in `tools/`, and a thumbnail in `assets/thumbs/`.
 
 ## Use it
 
@@ -36,8 +36,11 @@ Every tool shares these features:
 - Paste rows straight from Excel / Google Sheets into any cell (tab-separated columns fill across).
 - `Enter` moves down a row; `Ctrl/Cmd + Enter` generates.
 - **Load sample** shows example data; **Clear all** starts fresh.
-- Pick a palette, then **Download SVG / PNG**.
-- Your table is saved in the browser automatically (per tool, on this device only).
+- **Slide title & takeaway:** a headline (the so-what), subtitle and source note, drawn on the chart and included in downloads.
+- **Brand themes:** pick a brand in the chart toolbar (or on the home page) to apply its colours and font to every chart. Create your own from a client's hex codes; three example themes are included.
+- **Present:** press **▶ Present** (or `P`) for a full-screen presenter. Use `←` `→` or a clicker to move between charts, `F` for full screen, `Esc` to exit. "My charts" shows only the tools you have put data into. In the bar chart race, `Space` plays the race.
+- **Download SVG / PNG.**
+- Your tables and brand themes are saved in the browser automatically (on this device only).
 
 Dates in the roadmap accept `2026-03-14`, `14/03/2026` (day first) or `14 Mar 2026`.
 
@@ -45,8 +48,10 @@ Dates in the roadmap accept `2026-03-14`, `14/03/2026` (day first) or `14 Mar 20
 
 ```
 index.html            Taylor's Toolbox home page
+present.html          full-screen presenter
+assets/tools.js       the list of tools (home page and presenter)
 assets/toolbox.css    shared styles
-assets/toolbox.js     shared table, saving, tooltip and export helpers
+assets/toolbox.js     shared table, saving, slide frame, brand themes, tooltip and export
 assets/thumbs/        home-page thumbnails
 tools/<name>/         one folder per tool (index.html + app.js)
 lib/                  d3, d3-sankey, d3-voronoi-treemap

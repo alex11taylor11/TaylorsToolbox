@@ -30,6 +30,11 @@
     storageKey: 'toolbox-risk-v1',
     filename: 'risk-heatmap',
     sample: SAMPLE,
+    slide: {
+      title: "Two risks are worsening: data migration and change fatigue",
+      subtitle: "Programme risk profile, this period vs last period",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Risk', placeholder: 'e.g. Supplier failure' },
       { label: 'Owner', placeholder: 'opt.', cls: 'narrow' },

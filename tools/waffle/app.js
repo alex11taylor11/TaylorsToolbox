@@ -17,6 +17,11 @@
     storageKey: 'toolbox-waffle-v1',
     filename: 'waffle-chart',
     sample: SAMPLE,
+    slide: {
+      title: "Nearly half of customers are promoters",
+      subtitle: "Net Promoter Score survey responses, Q4",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Category', placeholder: 'e.g. Promoters' },
       { label: 'Value', placeholder: '0', cls: 'num' },

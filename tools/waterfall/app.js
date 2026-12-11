@@ -27,6 +27,11 @@
     storageKey: 'toolbox-waterfall-v1',
     filename: 'waterfall-bridge',
     sample: SAMPLE,
+    slide: {
+      title: "The final forecast lands $0.2m above the approved budget",
+      subtitle: "Budget bridge from approval to final forecast, FY27 ($m)",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Step', placeholder: 'e.g. Scope added' },
       { label: 'Amount', placeholder: '+/-', cls: 'num' },
@@ -67,7 +72,8 @@
 
     const unit = document.getElementById('unit').value;
     const f = (v) => withUnit(v, unit, (x) => d3.format(',.4~f')(Math.round(x * 1000) / 1000));
-    const totalColor = TOTAL[tb.palette()] || TOTAL.vivid;
+    const b = tb.brand();
+    const totalColor = b ? b.colors[0] : TOTAL[tb.palette()] || TOTAL.vivid;
     const colorOf = (d) => (d.kind === 'total' ? totalColor : d.kind === 'up' ? UP : DOWN);
     steps.forEach((d) => d.r && tb.swatch(d.r.tr, colorOf(d)));
 

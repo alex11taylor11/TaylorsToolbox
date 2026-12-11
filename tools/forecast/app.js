@@ -19,6 +19,11 @@
     storageKey: 'toolbox-forecast-v1',
     filename: 'delivery-forecast',
     sample: SAMPLE,
+    slide: {
+      title: "Likely finish is Sprint 17, two sprints later if velocity dips",
+      subtitle: "Burn-up of story points with best and worst case from the last 3 sprints",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Sprint / period', placeholder: 'e.g. Sprint 4' },
       { label: 'Total scope', placeholder: '0', cls: 'num' },

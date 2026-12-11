@@ -17,19 +17,7 @@
     </header>
 
     <div class="table-wrap">
-      <table id="data-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Level 1</th>
-            <th>Level 2</th>
-            <th>Level 3</th>
-            <th class="num">Value</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody></tbody>
-      </table>
+      <table id="data-table"><thead></thead><tbody></tbody></table>
     </div>
 
     <div class="row-actions">
@@ -39,17 +27,7 @@
     </div>
 
     <div class="options">
-      <label>Palette
-        <select id="palette">
-          <option value="vivid">Vivid</option>
-          <option value="pastel">Pastel</option>
-          <option value="ocean">Ocean</option>
-          <option value="sunset">Sunset</option>
-          <option value="forest">Forest</option>
-          <option value="rainbow">Rainbow</option>
-          <option value="mono">Monochrome</option>
-        </select>
-      </label>
+      <label>Palette <select id="palette"></select></label>
       <label>Labels
         <select id="labels">
           <option value="leaf">Deepest level</option>
@@ -59,11 +37,11 @@
         </select>
       </label>
       <label class="check"><input type="checkbox" id="show-values"> Show values</label>
+      <button id="reshuffle" type="button" title="Same data, new cell arrangement">↻ New layout</button>
     </div>
 
     <div class="generate-bar">
       <button id="generate" type="button" class="primary">Generate</button>
-      <button id="reshuffle" type="button" title="Same data, new cell arrangement">↻ New layout</button>
       <span id="status" class="status"></span>
     </div>
   </section>
@@ -83,6 +61,7 @@
 <script src="../../lib/d3-weighted-voronoi.min.js"></script>
 <script src="../../lib/d3-voronoi-map.min.js"></script>
 <script src="../../lib/d3-voronoi-treemap.min.js"></script>
+<script src="../../assets/toolbox.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

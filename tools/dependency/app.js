@@ -20,6 +20,11 @@
     storageKey: 'toolbox-dependency-v1',
     filename: 'dependency-wheel',
     sample: SAMPLE,
+    slide: {
+      title: "Platform is the bottleneck: every product team depends on it",
+      subtitle: "Cross-team dependencies by number of backlog items",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'Team (depends)', placeholder: 'e.g. Mobile app' },
       { label: 'Depends on', placeholder: 'e.g. Platform' },

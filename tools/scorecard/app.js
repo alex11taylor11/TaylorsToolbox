@@ -21,6 +21,11 @@
     storageKey: 'toolbox-scorecard-v1',
     filename: 'kpi-scorecard',
     sample: SAMPLE,
+    slide: {
+      title: "Growth KPIs are on track, but delivery speed and incidents need attention",
+      subtitle: "Monthly KPI scorecard, last 10 months",
+      source: 'Source: sample data',
+    },
     columns: [
       { label: 'KPI', placeholder: 'e.g. Active users' },
       { label: 'Unit', placeholder: '–', cls: 'narrow' },
