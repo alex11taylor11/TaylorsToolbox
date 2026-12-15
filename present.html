@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Privacy lock: this page cannot send data anywhere (see privacy.html) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file: data:; frame-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Present · Taylor's Toolbox</title>
 <style>
@@ -87,16 +89,16 @@
 
     let deck = mode === 'mine' ? mine : TOOLS;
     let i = Math.max(0, deck.findIndex((t) => t.id === start));
-    const back = TOOLS.some((t) => t.id === start) ? `tools/${start}/` : 'index.html';
+    const back = TOOLS.some((t) => t.id === start) ? `tools/${start}/index.html` : 'index.html';
     $('exit').href = back;
 
     function show() {
       const t = deck[i];
       if (!t) { frame.removeAttribute('src'); return; }
-      frame.src = `tools/${t.id}/?present=1`;
+      frame.src = `tools/${t.id}/index.html?present=1`;
       $('name').textContent = t.name;
       $('pos').textContent = `${i + 1} of ${deck.length}`;
-      $('edit').href = `tools/${t.id}/`;
+      $('edit').href = `tools/${t.id}/index.html`;
       $('race-help').hidden = t.id !== 'race';
       history.replaceState(null, '', '#' + t.id);
       document.title = `${t.name} · Present`;

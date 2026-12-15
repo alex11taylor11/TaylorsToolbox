@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Privacy lock: this page cannot send data anywhere -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy &amp; security · Taylor's Toolbox</title>
+<style>
+  :root { --bg: #f6f5f2; --card: #fff; --ink: #1d1d1f; --muted: #6b6b72; --line: #e3e1dc; --accent: #5b4bff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+  a { color: var(--accent); }
+  .crumb { text-decoration: none; font-weight: 600; color: var(--ink); }
+  .crumb .mark { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--accent); color: #fff; margin-right: 6px; font-size: 14px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 28px 0 8px; }
+  .lede { color: var(--muted); font-size: 18px; margin: 0 0 28px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; margin-bottom: 16px; }
+  h2 { font-size: 19px; margin: 0 0 8px; }
+  p, ul { margin: 0 0 10px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  code { background: #f0eee9; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .summary div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .summary b { display: block; font-size: 15px; }
+  .summary span { color: var(--muted); font-size: 14px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="crumb" href="index.html"><span class="mark">T</span>Taylor's Toolbox</a>
+  <h1>Privacy &amp; security</h1>
+  <p class="lede">Taylor's Toolbox runs entirely in your web browser. The data you type in never leaves your device.</p>
+
+  <div class="summary">
+    <div><b>Nothing is sent</b><span>No uploads, accounts, analytics or trackers.</span></div>
+    <div><b>Wiped on close</b><span>Tables clear when the browser or tab is closed.</span></div>
+    <div><b>Blocked by design</b><span>Every page is locked so it cannot contact other servers.</span></div>
+  </div>
+
+  <section>
+    <h2>What happens to the data you enter</h2>
+    <ul>
+      <li>The charts are drawn on your own computer. Your figures are not sent to us or anyone else.</li>
+      <li>So that a page reload doesn't lose your work, your tables are kept in your browser's <em>session storage</em>, which belongs to that browser tab only. It is wiped when the tab or browser is closed.</li>
+      <li>If your browser is set to reopen your tabs when it starts, it may restore that session's tables too. Closing the tab itself always clears them, and <b>Clear all</b> empties a tool at any time.</li>
+      <li>Charts you download (SVG or PNG) are created on your computer and saved wherever you choose.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What is kept on your device</h2>
+    <ul>
+      <li><b>Brand themes</b> (colour palettes and fonts you create) and the presenter's view setting are saved in your browser so that you don't have to set them up again. They contain no chart data. You can remove them by deleting the themes, or by clearing this site's data in your browser settings.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How sending data is blocked</h2>
+    <p>Every page carries a <em>Content Security Policy</em>, a rule that your browser enforces. It stops the page from:</p>
+    <ul>
+      <li>making network requests to any server (<code>connect-src 'none'</code>)</li>
+      <li>submitting forms anywhere (<code>form-action 'none'</code>)</li>
+      <li>loading scripts, styles, fonts or images from other websites</li>
+    </ul>
+    <p>All the code and charting libraries (<a href="https://d3js.org">d3</a>, d3-sankey and d3-voronoi-treemap) are served with the site itself. No third-party services are used.</p>
+  </section>
+
+  <section>
+    <h2>Check it yourself</h2>
+    <ul>
+      <li>Open your browser's developer tools (<code>F12</code>), go to the <b>Network</b> tab and use a tool. Apart from the page's own files loading, nothing is sent.</li>
+      <li>View the page source to see the Content Security Policy at the top of each page.</li>
+      <li>All of the code is open to read on <a href="https://github.com/alex11taylor11/taylorstoolbox">GitHub</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Hosting</h2>
+    <p>The online version is hosted on GitHub Pages. Like any web host, GitHub may log basic technical details of visits, such as IP addresses, for security purposes. It never receives the data you type into the tools. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+  </section>
+
+  <section>
+    <h2>Using a fixed, offline copy</h2>
+    <p>Organisations that need to control exactly which version is used can download an offline copy from the home page of the online version. Unzip it and open <code>index.html</code> in a browser. It needs no internet connection and no installation, and it won't change unless you replace it. The file <code>VERSION.txt</code> in the copy records which version it is.</p>
+  </section>
+
+  <footer>This page describes how the toolbox works. It is not legal advice. Your organisation's own privacy and security policies still apply.</footer>
+</div>
+</body>
+</html>

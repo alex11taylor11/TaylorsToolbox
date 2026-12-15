@@ -42,6 +42,12 @@ Every tool shares these features:
 - **Download SVG / PNG.**
 - Your tables are kept only for the browser session and are wiped when the browser or tab is closed. Brand themes are saved on this device only.
 
+## Privacy & security
+
+Nothing typed into the tools leaves the device. Every page has a Content Security Policy that blocks network requests, form submissions and outside resources, so the pages cannot send data anywhere. See `privacy.html` for the full note.
+
+Each deploy also publishes a fixed offline copy at `download/taylors-toolbox.zip` (built by `.github/workflows/pages.yml`, with a `VERSION.txt` naming the commit).
+
 Dates in the roadmap accept `2026-03-14`, `14/03/2026` (day first) or `14 Mar 2026`.
 
 ## Structure
@@ -49,6 +55,7 @@ Dates in the roadmap accept `2026-03-14`, `14/03/2026` (day first) or `14 Mar 20
 ```
 index.html            Taylor's Toolbox home page
 present.html          full-screen presenter
+privacy.html          privacy & security note
 assets/tools.js       the list of tools (home page and presenter)
 assets/toolbox.css    shared styles
 assets/toolbox.js     shared table, saving, slide frame, brand themes, tooltip and export

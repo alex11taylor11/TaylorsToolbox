@@ -23,8 +23,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Build site and offline copy
+        run: |
+          mkdir -p _site/download
+          tar --exclude=./.git --exclude=./.github --exclude=./_site -cf - . | tar -xf - -C _site/
+          # Offline copy: the same files, minus the online-only download link
+          mkdir -p /tmp/offline/taylors-toolbox
+          tar --exclude=./.git --exclude=./.github --exclude=./_site -cf - . | tar -xf - -C /tmp/offline/taylors-toolbox/
+          sed -i '/data-online-only/d' /tmp/offline/taylors-toolbox/index.html
+          printf "Taylor's Toolbox offline copy\nVersion: %s\nBuilt: %s UTC\nSource: https://github.com/%s/commit/%s\n" \
+            "${GITHUB_SHA::7}" "$(date -u '+%Y-%m-%d %H:%M')" "$GITHUB_REPOSITORY" "$GITHUB_SHA" \
+            > /tmp/offline/taylors-toolbox/VERSION.txt
+          (cd /tmp/offline && zip -qr "$GITHUB_WORKSPACE/_site/download/taylors-toolbox.zip" taylors-toolbox)
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

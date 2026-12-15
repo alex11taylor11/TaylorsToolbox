@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Privacy lock: this page cannot send data anywhere (see privacy.html) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file: data:; frame-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bar Chart Race · Taylor's Toolbox</title>
 <link rel="stylesheet" href="../../assets/toolbox.css">
@@ -11,7 +13,7 @@
   <!-- LEFT: data entry -->
   <section class="panel data-panel">
     <header class="panel-head">
-      <a class="crumb" href="../../"><span class="mark">T</span> Taylor's Toolbox</a>
+      <a class="crumb" href="../../index.html"><span class="mark">T</span> Taylor's Toolbox</a>
       <h1>Bar Chart Race</h1>
       <p class="hint">One row per item per period (Period · Item · Value). Periods play in the order they first appear. Press <b>Play</b> to run the race.</p>
     </header>
