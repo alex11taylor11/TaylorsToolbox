@@ -40,7 +40,7 @@ Every tool shares these features:
 - **Brand themes:** pick a brand in the chart toolbar (or on the home page) to apply its colours and font to every chart. Create your own from a client's hex codes; three example themes are included.
 - **Present:** press **▶ Present** (or `P`) for a full-screen presenter. Use `←` `→` or a clicker to move between charts, `F` for full screen, `Esc` to exit. "My charts" shows only the tools you have put data into. In the bar chart race, `Space` plays the race.
 - **Download SVG / PNG.**
-- Your tables and brand themes are saved in the browser automatically (on this device only).
+- Your tables are kept only for the browser session and are wiped when the browser or tab is closed. Brand themes are saved on this device only.
 
 Dates in the roadmap accept `2026-03-14`, `14/03/2026` (day first) or `14 Mar 2026`.
 

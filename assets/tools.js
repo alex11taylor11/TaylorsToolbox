@@ -37,7 +37,7 @@
 
   // Where each tool keeps its table, so the presenter can tell which tools you have used.
   const storageKey = (id) => (id === 'voronoi' ? 'voronoi-treegraph-v1' : `toolbox-${id}-v1`);
-  const used = (id) => { try { return localStorage.getItem(storageKey(id)) != null; } catch (e) { return false; } };
+  const used = (id) => { try { return sessionStorage.getItem(storageKey(id)) != null; } catch (e) { return false; } };
 
   window.ToolboxTools = { GROUPS, TOOLS, storageKey, used };
 })();

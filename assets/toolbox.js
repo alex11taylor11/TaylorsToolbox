@@ -34,6 +34,14 @@
   ];
 
   // =====================================================================
+  // Tables live in sessionStorage, so they are wiped when the browser (or tab) is closed.
+  // Remove any tables left in localStorage by older versions of the toolbox.
+  try {
+    Object.keys(localStorage).forEach((k) => {
+      if (/^toolbox-[a-z]+-v1$/.test(k) || k === 'voronoi-treegraph-v1') localStorage.removeItem(k);
+    });
+  } catch (e) { /* storage unavailable */ }
+
   // Brand themes: shared by every tool (stored once per browser)
   // =====================================================================
   const BRAND_KEY = 'toolbox-brands-v1';
@@ -426,7 +434,7 @@
           if (id === 'palette') { opts[id] = el.value === '__brand' ? palChoice : el.value; return; }
           opts[id] = el.type === 'checkbox' ? el.checked : el.value;
         });
-        localStorage.setItem(cfg.storageKey, JSON.stringify({
+        sessionStorage.setItem(cfg.storageKey, JSON.stringify({
           rows: [...tbody.rows].map((tr) => [...tr.querySelectorAll('input')].map((x) => x.value.trim())),
           headers: headers(), opts, slide: slide(),
         }));
@@ -434,7 +442,7 @@
     }
     function load() {
       try {
-        const s = JSON.parse(localStorage.getItem(cfg.storageKey));
+        const s = JSON.parse(sessionStorage.getItem(cfg.storageKey));
         if (!s || !Array.isArray(s.rows)) return false;
         setRows(s.rows);
         setHeaders(s.headers);
